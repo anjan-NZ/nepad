@@ -10,6 +10,14 @@ telemetry — your planner data, notes and settings never leave your machine.
 The tools that look things up do talk to the IRD's own public website
 (`ird.gov.np` / `taxpayerportal.ird.gov.np`) and nowhere else.
 
+## Disclaimer
+
+NePad is a personal tool, built simply to make everyday routine work a bit
+easier. It is shared for educational purposes only. It is not
+affiliated with, endorsed by, or connected to the Inland Revenue Department
+(IRD) of Nepal or any other government body. Use it at your own risk; the
+author accepts no liability for any loss or issue arising from its use.
+
 ## Shortcut
 
 > ## **Win (⊞) + \\**
