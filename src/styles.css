@@ -747,26 +747,6 @@ body.is-timer-toast .timer-toast:hover {
   color: var(--text-dim);
 }
 
-.linkedin-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #0a66c2;
-  border: none;
-  color: #fff;
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.linkedin-btn:hover {
-  background: #0958ab;
-}
-
 .setting-hint {
   margin-top: 10px;
   font-size: 12px;
@@ -778,13 +758,6 @@ body.is-timer-toast .timer-toast:hover {
   color: var(--text-dim);
   line-height: 1.5;
   margin: 0 0 6px;
-}
-
-.disclaimer-author {
-  font-size: 12px;
-  color: var(--text-dim);
-  font-style: italic;
-  margin: 0;
 }
 
 .setting-hint kbd {

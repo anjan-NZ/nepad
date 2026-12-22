@@ -410,7 +410,6 @@ async fn ensure_pan_window(app: &tauri::AppHandle, state: &PanState) -> Result<(
         .title(PAN_WORKER_TITLE)
         .inner_size(900.0, 700.0)
         .visible(false)
-        .initialization_script(PAN_API_INTERCEPT_SCRIPT)
         .build()
         .map_err(|e| e.to_string())?;
     }
@@ -440,39 +439,6 @@ async fn eval_and_get(win: &tauri::WebviewWindow, script: &str) -> Result<String
         Err(_) => Err("eval callback timed out".into()),
     }
 }
-
-const PAN_API_INTERCEPT_SCRIPT: &str = r#"(function () {
-    window.__panApiData = null;
-    const origFetch = window.fetch;
-    window.fetch = function (...args) {
-        return origFetch.apply(this, args).then((res) => {
-            try {
-                const url = (args[0] && args[0].url) || args[0];
-                if (typeof url === 'string' && url.includes('getPanSearch')) {
-                    res.clone().text().then((body) => { window.__panApiData = body; });
-                }
-            } catch (e) {}
-            return res;
-        });
-    };
-    const OrigXHR = window.XMLHttpRequest;
-    const origOpen = OrigXHR.prototype.open;
-    OrigXHR.prototype.open = function (method, url, ...rest) {
-        this.__panUrl = url;
-        return origOpen.call(this, method, url, ...rest);
-    };
-    const origSend = OrigXHR.prototype.send;
-    OrigXHR.prototype.send = function (...args) {
-        this.addEventListener('load', function () {
-            try {
-                if (typeof this.__panUrl === 'string' && this.__panUrl.includes('getPanSearch')) {
-                    window.__panApiData = this.responseText;
-                }
-            } catch (e) {}
-        });
-        return origSend.apply(this, args);
-    };
-})();"#;
 
 const PAN_PROBE_SCRIPT: &str = r#"(function () {
     try {
@@ -516,17 +482,6 @@ const PAN_PROBE_SCRIPT: &str = r#"(function () {
             if (text && sectionLabels.includes(text)) currentSection = text;
         });
 
-        try {
-            if (window.__panApiData) {
-                const apiJson = JSON.parse(window.__panApiData);
-                const d = (apiJson && apiJson.data && apiJson.data.panDetails && apiJson.data.panDetails[0]) || null;
-                if (d && fields.PAN && d.pan === fields.PAN) {
-                    if (d.telephone) fields['Phone'] = d.telephone;
-                    if (d.mobile) fields['Mobile'] = d.mobile;
-                }
-            }
-        } catch (e) {}
-
         return { status: 'Found', fields, business, registration };
     } catch (e) {
         return { __debug_error: 'exception', message: String((e && e.message) || e) };
@@ -552,7 +507,6 @@ async fn pan_search_one(
     let fill_script = format!(
         r#"(function () {{
             try {{
-                window.__panApiData = null;
                 const inp = document.querySelector('#pan');
                 const btn = document.querySelector('#submit');
                 if (!inp || !btn) return {{ __debug_error: 'selector_missing', hasInput: !!inp, hasButton: !!btn, title: document.title }};

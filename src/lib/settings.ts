@@ -1,13 +1,10 @@
 import { invoke } from "@tauri-apps/api/core";
-import { openUrl } from "@tauri-apps/plugin-opener";
 import { ask } from "@tauri-apps/plugin-dialog";
 import { getSettings, setSetting, Settings } from "./store";
 import { checkForUpdate, installUpdate } from "./updater";
 import { getVersion } from "@tauri-apps/api/app";
 import { emit } from "@tauri-apps/api/event";
 import { GLASS_CHANGED_EVENT } from "./glass";
-
-const LINKEDIN_URL = "https://www.linkedin.com/in/anjan-simkhada/";
 
 export async function renderSettings(
   root: HTMLElement,
@@ -63,19 +60,10 @@ export async function renderSettings(
 
     <section class="card">
       <p class="disclaimer-text">
-        NePad is for educational and testing purposes. Do not rely on it fully.
-        Always remember to verify.
+        NePad is for educational purposes only. It is not affiliated with the
+        Inland Revenue Department or any government body. Use it at your own
+        risk and always verify the results.
       </p>
-      <p class="disclaimer-author">By Anjan Simkhada</p>
-    </section>
-
-    <section class="card">
-      <button type="button" id="set-linkedin" class="linkedin-btn" title="Anjan Simkhada on LinkedIn">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564v11.452z"/>
-        </svg>
-        <span>Connect on LinkedIn</span>
-      </button>
     </section>
 
     <section class="card danger-zone">
@@ -180,10 +168,6 @@ export async function renderSettings(
       updateStatus.textContent = `Update failed: ${String(e)}`;
       checkUpdateBtn.disabled = false;
     }
-  });
-
-  root.querySelector<HTMLButtonElement>("#set-linkedin")!.addEventListener("click", () => {
-    void openUrl(LINKEDIN_URL);
   });
 
   const openBtn = root.querySelector<HTMLButtonElement>("#set-uninstall-open")!;
