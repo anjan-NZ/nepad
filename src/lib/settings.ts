@@ -64,6 +64,12 @@ export async function renderSettings(
         Inland Revenue Department or any government body. Use it at your own
         risk and always verify the results.
       </p>
+      <p class="disclaimer-text">
+        NePad operates independently of official IRD systems and APIs.
+        Running locally on your desktop, it mirrors manual actions you could
+        take in a browser on the IRD website, with read-only behavior that
+        never files, alters, or removes records.
+      </p>
     </section>
 
     <section class="card danger-zone">

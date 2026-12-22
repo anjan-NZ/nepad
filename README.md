@@ -18,6 +18,11 @@ affiliated with, endorsed by, or connected to the Inland Revenue Department
 (IRD) of Nepal or any other government body. Use it at your own risk; the
 author accepts no liability for any loss or issue arising from its use.
 
+NePad operates independently of official IRD systems and APIs. Running locally
+on your desktop, it mirrors manual actions you could take in a browser on the
+IRD website, with read-only behavior that never files, alters, or removes
+records.
+
 ## Shortcut
 
 > ## **Win (⊞) + \\**
